@@ -1,3 +1,5 @@
+'use client'
+
 import { useMood } from '../mood'
 import { screenSet } from '../images'
 

@@ -1,3 +1,5 @@
+'use client'
+
 import { MOODS } from '../moods'
 import { useMood } from '../mood'
 import { asset } from '../images'
