@@ -7,11 +7,11 @@ import { screenSet } from '../images'
  * picks the dark shot from prefers-color-scheme, so the prerendered page is
  * right too. `mood` overrides the page's mood (the "peek inside" strip).
  */
-export default function Phone({ screen, mood: moodOverride, depth = 0, alt, sizes = '(min-width: 1024px) 300px, 70vw', className = '', eager = false }) {
+export default function Phone({ screen, mood: moodOverride, alt, sizes = '(min-width: 1024px) 300px, 70vw', className = '', eager = false }) {
   const { mood: pageMood, mode, dark } = useMood()
   const mood = moodOverride ?? pageMood
-  const light = screenSet(mood, 'light', screen, depth)
-  const night = screenSet(mood, 'dark', screen, depth)
+  const light = screenSet(mood, 'light', screen)
+  const night = screenSet(mood, 'dark', screen)
   const forced = mode !== 'system' || dark !== null ? (dark ? night : light) : null
   const img = forced ?? light
   return (

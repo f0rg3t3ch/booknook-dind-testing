@@ -5,3 +5,5 @@ dist/
 vite.config.js.timestamp-*
 # Screenshot work files (raw captures, backup zips with a real library). Never commit.
 scripts/.work/
+.next/
+out/

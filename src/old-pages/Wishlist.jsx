@@ -3,7 +3,7 @@ import { Head } from 'vite-react-ssg'
 import Layout from '../components/Layout'
 import Seo from '../components/Seo'
 import { useMood } from '../mood'
-import { asset, prefix } from '../images'
+import { asset } from '../images'
 import Icon from '../components/Icon'
 import { fetchWishlist, coverSources, look } from '../wishlist'
 
@@ -23,7 +23,7 @@ function Cover({ book }) {
 function Nook({ name, books }) {
   const { mood, dark } = useMood()
   // dark is null until mount in system mode: wait, so only one picture is fetched
-  const art = dark === null ? null : asset(`rooms/${mood}-${dark ? 'dark' : 'light'}.webp`, 1)
+  const art = dark === null ? null : asset(`rooms/${mood}-${dark ? 'dark' : 'light'}.webp`)
   return (
     <>
       {art && <div className="nook-backdrop" aria-hidden="true" style={{ backgroundImage: `url(${art})` }} />}
@@ -99,12 +99,12 @@ function Shared() {
 
 export default function Wishlist() {
   return (
-    <Layout depth={1} header={false}>
+    <Layout header={false}>
       <Seo title="A BookNook wishlist" description="Books someone would love to read." path="wishlist/" />
       {/* Personal lists stay out of search engines. */}
       <Head><meta name="robots" content="noindex" /></Head>
-      <a href={prefix(1)} className="nook-home">
-        <Icon depth={1} className="h-8 w-8" />
+      <a href="/" className="nook-home">
+        <Icon className="h-8 w-8" />
         BookNook
       </a>
       <main>
