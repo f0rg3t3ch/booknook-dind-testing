@@ -4,6 +4,7 @@ import { moodCss } from '../src/moods'
 import { site } from '../src/siteInfo'
 
 export const metadata = {
+  metadataBase: new URL(site.url),
   title: 'BookNook',
 }
 
@@ -27,12 +28,6 @@ export default function RootLayout({ children }) {
       <body>
         <MoodProvider>
           <div className="min-h-screen text-ink">
-            <header className="mx-auto flex max-w-6xl items-center px-4 pt-5 sm:px-6">
-              <a href="/" className="flex items-center gap-2.5 font-display text-xl font-semibold text-ink no-underline">
-                <img src="/icon.png" width="128" height="128" alt="" className="h-9 w-9 drop-shadow-sm" />
-                BookNook
-              </a>
-            </header>
             {children}
             <footer className="mx-auto max-w-6xl px-4 pb-10 pt-16 text-sm text-ink-soft sm:px-6">
               <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
