@@ -1,5 +1,23 @@
-export const metadata = { robots: { index: false, follow: false } }
+import Icon from '../../src/components/Icon'
+import SharedWishlist from '../../src/components/SharedWishlist'
+import { pageMetadata } from '../../src/seo'
+
+// Personal lists stay out of search engines.
+export const metadata = {
+  ...pageMetadata({ title: 'A BookNook wishlist', description: 'Books someone would love to read.', path: 'wishlist/' }),
+  robots: { index: false },
+}
 
 export default function Page() {
-  return <main className="mx-auto max-w-3xl px-4 py-16">Wishlist (stub)</main>
+  return (
+    <>
+      <a href="/" className="nook-home">
+        <Icon className="h-8 w-8" />
+        BookNook
+      </a>
+      <main>
+        <SharedWishlist />
+      </main>
+    </>
+  )
 }
