@@ -1,6 +1,7 @@
 // Nuxt static-generate foundation. `npm run build` (nuxi generate) prerenders
 // the five pages and writes them to dist/, which GitHub Pages publishes.
 export default defineNuxtConfig({
+  css: ['~/assets/css/index.css'],
   app: {
     baseURL: '/',
     head: {
