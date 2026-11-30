@@ -3,9 +3,8 @@
 @tailwind utilities;
 
 /* The app's two faces, subset from booknook/app/src/main/res/font/ (OFL) into
-   latin and latin-ext halves. Both are variable on weight. The CSS is emitted
-   into dist/assets/, so '../fonts/' reaches dist/fonts/; Vite's "didn't
-   resolve at build time" warning for these is expected. */
+   latin and latin-ext halves. Both are variable on weight. The font files are
+   in public/fonts/, referenced root-absolute as /fonts/. */
 @font-face {
   font-family: 'Fredoka';
   font-weight: 300 700;
