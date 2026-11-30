@@ -1,0 +1,203 @@
+{
+  "/": {
+    "title": "BookNook: a cozy reading tracker for Android",
+    "description": "Keep the books you've read, are reading and want to read on three little shelves, in cozy painted nooks. One-time $2.99 on Google Play.",
+    "canonical": "https://booknook.lol/",
+    "robots": null,
+    "og": {
+      "type": "website",
+      "site_name": "BookNook",
+      "title": "BookNook: a cozy reading tracker for Android",
+      "description": "Keep the books you've read, are reading and want to read on three little shelves, in cozy painted nooks. One-time $2.99 on Google Play.",
+      "url": "https://booknook.lol/",
+      "image": "https://booknook.lol/og.png",
+      "image:width": "1200",
+      "image:height": "630",
+      "image:alt": "BookNook: a reader and a sleeping dog in a cabin nook at night"
+    },
+    "jsonLd": [
+      {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": "BookNook",
+        "url": "https://booknook.lol/",
+        "operatingSystem": "Android 8.0+",
+        "applicationCategory": "LifestyleApplication",
+        "installUrl": "https://play.google.com/store/apps/details?id=dev.forgetech.booknook",
+        "offers": {
+          "@type": "Offer",
+          "price": "2.99",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Forge-Tech",
+          "url": "https://forge-tech.dev"
+        }
+      }
+    ],
+    "headings": [
+      "BookNook",
+      "Pick your nook",
+      "A peek inside"
+    ],
+    "text": "BookNook A cozy little reading nook. Shelves for your books, and a cup of tea. Get it on Google Play $2.99 Android 8.0 and up · one-time purchase, no ads Pick your nook Lo-fi Dusk Rainy Café Forest Cabin Midnight Library Croatian Coast Orchard hammocks and glowing mushrooms System Day Night A peek inside Spines Your year in stacks Notes & stars Five nooks Privacy Terms Delete account info@forge-tech.dev © 2026 Forge-Tech · Book data from Open Library",
+    "hrefs": [
+      "https://play.google.com/store/apps/details?id=dev.forgetech.booknook",
+      "./privacy/",
+      "./terms/",
+      "./delete-account/",
+      "mailto:info@forge-tech.dev",
+      "https://forge-tech.dev",
+      "https://openlibrary.org"
+    ]
+  },
+  "/privacy/": {
+    "title": "Privacy · BookNook",
+    "description": "What BookNook stores, where, and how to delete it.",
+    "canonical": "https://booknook.lol/privacy/",
+    "robots": null,
+    "og": {
+      "type": "website",
+      "site_name": "BookNook",
+      "title": "Privacy · BookNook",
+      "description": "What BookNook stores, where, and how to delete it.",
+      "url": "https://booknook.lol/privacy/",
+      "image": "https://booknook.lol/og.png",
+      "image:width": "1200",
+      "image:height": "630",
+      "image:alt": "BookNook: a reader and a sleeping dog in a cabin nook at night"
+    },
+    "jsonLd": [],
+    "headings": [
+      "Privacy",
+      "If you sign in to sync",
+      "If you share your wishlist",
+      "Payment",
+      "Deleting your data"
+    ],
+    "text": "BookNook Privacy BookNook works without an account. Until you sign in, your library stays on your phone. If you sign in to sync What is stored: your email address (or your Google account's email and id), and your library: books, shelves, ratings, notes, photos you took for covers, and your app settings (theme, shelf order). Where: a Supabase project hosted in the EU (Frankfurt). Each account can only read its own rows; this is enforced by the database (row level security), not just the app. What is not collected: no analytics, no advertising ids, no tracking, no contacts or location. The camera is used only to read barcodes and take cover photos, on the phone. Who else sees it: nobody, unless you share your wishlist (below). Supabase processes the data on BookNook's behalf. Searches, barcode lookups and cover images go to Open Library , which sees the search, not who you are. If you share your wishlist Sharing is off until you create a link (Wishlist → Share). Anyone who has the link can see your wishlist's titles, authors and covers from Open Library, the name you typed (if any) and your theme. They never see your notes, ratings, other shelves, cover photos or email. Stop sharing on the same screen and the link stops working. Payment BookNook is bought through Google Play. Google handles the payment; the app never sees your payment details. Deleting your data Sign out (Settings → Account & sync): the phone stops syncing and keeps its copy. Delete account (same place): deletes the account, every synced book, note, setting, cover photo and wishlist link from the server immediately. The copy on your phone stays until you uninstall the app. No longer have the app? See Delete your account . Phone backups to Google are switched off; the in-app export is the only other copy. Questions: info@forge-tech.dev Privacy Terms Delete account info@forge-tech.dev © 2026 Forge-Tech · Book data from Open Library",
+    "hrefs": [
+      "../",
+      "https://openlibrary.org",
+      "../delete-account/",
+      "mailto:info@forge-tech.dev",
+      "../privacy/",
+      "../terms/",
+      "../delete-account/",
+      "mailto:info@forge-tech.dev",
+      "https://forge-tech.dev",
+      "https://openlibrary.org"
+    ]
+  },
+  "/terms/": {
+    "title": "Terms · BookNook",
+    "description": "The terms for using BookNook and its optional sync.",
+    "canonical": "https://booknook.lol/terms/",
+    "robots": null,
+    "og": {
+      "type": "website",
+      "site_name": "BookNook",
+      "title": "Terms · BookNook",
+      "description": "The terms for using BookNook and its optional sync.",
+      "url": "https://booknook.lol/terms/",
+      "image": "https://booknook.lol/og.png",
+      "image:width": "1200",
+      "image:height": "630",
+      "image:alt": "BookNook: a reader and a sleeping dog in a cabin nook at night"
+    },
+    "jsonLd": [],
+    "headings": [
+      "Terms",
+      "Buying BookNook",
+      "Your library is yours",
+      "Sync",
+      "Fair use",
+      "Book data",
+      "Your account",
+      "Responsibility",
+      "Changes"
+    ],
+    "text": "BookNook Terms These terms cover the BookNook app and its optional sync, both made by Forge-Tech . By using BookNook you agree to them. Last updated 8 November 2026. Buying BookNook BookNook is a one-time purchase through Google Play. There is no subscription and nothing to buy inside the app. Google Play's terms and refund policy apply to the purchase. Your library is yours The books, ratings, notes and photos you add belong to you. We claim no rights to them. If you sign in to sync, we store them only so they can sync between your phones. The privacy policy says exactly what is stored and where. Sync Sync is optional and comes with the app at no extra cost. BookNook works fully without it. We run it with care, but it may sometimes be slow or unavailable, and we can't promise it never loses data. We may change sync or, if we ever have to, stop offering it. If we stop, we will tell you in advance, the app keeps working on your phone, and your library stays there. Keep your own backup: Settings → Backup exports your whole library to a file you keep. Fair use Please use sync for your own library. Don't try to reach other people's data, overload or attack the service, or use it to store things other than your books. We may close an account that does. Book data Search results, details and covers come from Open Library , a free, community-edited catalogue. They can be incomplete or wrong, and Open Library's own terms apply to them. Your account You can sign out or delete your account at any time. Deleting it removes everything synced from our server. Responsibility BookNook is provided as it is. As far as the law allows, we are not liable for lost data or for indirect losses from using the app or sync. Nothing in these terms limits rights you have under the consumer law of the country you live in, or any responsibility that cannot be excluded by law. Changes We may update these terms. The date above shows the latest version, and we will mention bigger changes in the app or here. Questions: info@forge-tech.dev Privacy Terms Delete account info@forge-tech.dev © 2026 Forge-Tech · Book data from Open Library",
+    "hrefs": [
+      "../",
+      "https://forge-tech.dev",
+      "../privacy/",
+      "https://openlibrary.org",
+      "../delete-account/",
+      "mailto:info@forge-tech.dev",
+      "../privacy/",
+      "../terms/",
+      "../delete-account/",
+      "mailto:info@forge-tech.dev",
+      "https://forge-tech.dev",
+      "https://openlibrary.org"
+    ]
+  },
+  "/delete-account/": {
+    "title": "Delete your account · BookNook",
+    "description": "How to delete your BookNook sync account and everything stored with it.",
+    "canonical": "https://booknook.lol/delete-account/",
+    "robots": null,
+    "og": {
+      "type": "website",
+      "site_name": "BookNook",
+      "title": "Delete your account · BookNook",
+      "description": "How to delete your BookNook sync account and everything stored with it.",
+      "url": "https://booknook.lol/delete-account/",
+      "image": "https://booknook.lol/og.png",
+      "image:width": "1200",
+      "image:height": "630",
+      "image:alt": "BookNook: a reader and a sleeping dog in a cabin nook at night"
+    },
+    "jsonLd": [],
+    "headings": [
+      "Delete your account",
+      "In the app",
+      "Without the app",
+      "What gets deleted"
+    ],
+    "text": "BookNook Delete your account You only have an account if you signed in to sync. Without one, everything is on your phone, and uninstalling the app removes it. In the app Open BookNook and go to Settings . Tap Account & sync . Tap Delete account and confirm. Without the app Email info@forge-tech.dev from the address you signed in with, and ask us to delete your BookNook account. We delete it and reply when it's done. What gets deleted Your account and everything synced with it: books, shelves, ratings, notes, cover photos, settings and any wishlist link. It is removed from the server straight away, and nothing is kept. A copy on your phone stays until you uninstall the app. Privacy Terms Delete account info@forge-tech.dev © 2026 Forge-Tech · Book data from Open Library",
+    "hrefs": [
+      "../",
+      "mailto:info@forge-tech.dev?subject=Delete%20my%20BookNook%20account",
+      "../privacy/",
+      "../terms/",
+      "../delete-account/",
+      "mailto:info@forge-tech.dev",
+      "https://forge-tech.dev",
+      "https://openlibrary.org"
+    ]
+  },
+  "/wishlist/": {
+    "title": "A BookNook wishlist",
+    "description": "Books someone would love to read.",
+    "canonical": "https://booknook.lol/wishlist/",
+    "robots": "noindex",
+    "og": {
+      "type": "website",
+      "site_name": "BookNook",
+      "title": "A BookNook wishlist",
+      "description": "Books someone would love to read.",
+      "url": "https://booknook.lol/wishlist/",
+      "image": "https://booknook.lol/og.png",
+      "image:width": "1200",
+      "image:height": "630",
+      "image:alt": "BookNook: a reader and a sleeping dog in a cabin nook at night"
+    },
+    "jsonLd": [],
+    "headings": [
+      "Opening the nook…"
+    ],
+    "text": "BookNook Opening the nook… One moment. Privacy Terms Delete account info@forge-tech.dev © 2026 Forge-Tech · Book data from Open Library",
+    "hrefs": [
+      "../",
+      "../privacy/",
+      "../terms/",
+      "../delete-account/",
+      "mailto:info@forge-tech.dev",
+      "https://forge-tech.dev",
+      "https://openlibrary.org"
+    ]
+  }
+}
