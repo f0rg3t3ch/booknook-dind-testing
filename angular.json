@@ -59,7 +59,13 @@
             },
             "ssr": {
               "entry": "src/server.ts"
-            }
+            },
+            "externalDependencies": [
+              "fonts/fredoka-latin.woff2",
+              "fonts/fredoka-latin-ext.woff2",
+              "fonts/nunito-latin.woff2",
+              "fonts/nunito-latin-ext.woff2"
+            ]
           },
           "configurations": {
             "production": {

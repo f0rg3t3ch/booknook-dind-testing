@@ -1,1 +1,161 @@
-/* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* The app's two faces, subset from booknook/app/src/main/res/font/ (OFL) into
+   latin and latin-ext halves. Both are variable on weight. The CSS is emitted
+   to dist/booknook/browser/, beside fonts/. These four files are listed under
+   externalDependencies in angular.json, so the builder leaves each url() as
+   fonts/<name>.woff2 instead of trying to resolve and hash it into media/. */
+@font-face {
+  font-family: 'Fredoka';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('fonts/fredoka-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Fredoka';
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('fonts/fredoka-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('fonts/nunito-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Nunito';
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url('fonts/nunito-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-background font-sans text-ink antialiased;
+    transition: background-color 0.4s ease;
+  }
+  a { @apply text-primary underline decoration-2 underline-offset-2; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; border-radius: 8px; }
+}
+
+@layer components {
+  /* The painting, as a rounded window, shaded at the top for the title. */
+  .window {
+    @apply relative overflow-hidden rounded-xl shadow-lift;
+    aspect-ratio: 4 / 3;
+  }
+  .window::after { content: ''; @apply pointer-events-none absolute inset-0; background: linear-gradient(rgb(0 0 0 / 0.55), transparent 45%); }
+  .window h1 { z-index: 1; }
+  .mote { @apply absolute h-1.5 w-1.5 rounded-full; background: var(--glow); box-shadow: 0 0 10px 3px var(--glow); }
+  @media (min-width: 640px) { .window { aspect-ratio: 16 / 9; } }
+  @media (min-width: 1024px) { .window { aspect-ratio: 8 / 5; } }
+
+  .phone {
+    @apply overflow-hidden bg-surface shadow-lift;
+    border-radius: 2.25rem;
+    border: 7px solid #2B2530;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2.5 rounded-full bg-primary py-3 pl-5 pr-3 font-bold text-on-primary no-underline shadow-soft transition;
+  }
+  .btn-primary:hover { @apply -translate-y-0.5 shadow-lift; }
+  .btn-primary .price {
+    @apply rounded-full px-3 py-1 text-sm;
+    background: color-mix(in srgb, var(--on-primary) 18%, transparent);
+  }
+
+  .mood-chip { @apply flex w-24 flex-col items-center gap-2 rounded-lg p-2 text-ink-soft transition; }
+  .mood-chip:hover { @apply text-ink; }
+  .mood-chip.is-on { @apply text-ink; }
+  .mood-window {
+    @apply relative block h-16 w-16 overflow-hidden rounded-full shadow-soft transition;
+    outline: 3px solid transparent;
+    outline-offset: 3px;
+  }
+  .mood-chip.is-on .mood-window { outline-color: var(--primary); transform: scale(1.06); }
+  .mood-art { @apply absolute inset-0 h-full w-full object-cover; }
+
+  /* The peek strip scrolls sideways on phones and sits in a row on desktop. */
+  .peek {
+    @apply flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-6 sm:px-6;
+    scrollbar-width: thin;
+  }
+  .peek > li { @apply w-[62vw] max-w-[240px] shrink-0 snap-center; }
+  @media (min-width: 1024px) { .peek { @apply justify-center overflow-visible; } .peek > li { @apply w-auto flex-1; } }
+
+  .prose-card { @apply rounded-xl bg-surface px-5 py-8 shadow-soft sm:px-10 sm:py-10; }
+  .prose-card .lede { @apply mt-4 text-lg text-ink-soft; }
+  .prose-card h2 { @apply mt-8 font-display text-2xl font-medium text-ink; }
+  .prose-card p, .prose-card li { @apply mt-3 leading-relaxed; }
+  .prose-card ul { @apply list-disc pl-5; }
+  .prose-card ol { @apply list-decimal pl-5; }
+}
+
+/* ---- The shared wishlist: the painting runs into the page --------------- */
+@layer components {
+  /* The same painting, blurred and tinted, behind everything. */
+  .nook-backdrop { @apply pointer-events-none fixed -inset-16 -z-10 bg-cover bg-center; filter: blur(34px) saturate(1.15); }
+  body:has(.nook-backdrop)::after { content: ''; @apply pointer-events-none fixed inset-0 -z-10; background: color-mix(in srgb, var(--background) 28%, transparent); }
+  .nook-home {
+    @apply absolute left-3 top-3 z-10 flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 font-display text-lg font-semibold text-ink no-underline shadow-soft;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+  }
+  /* The art's own shape (so the dog is never cropped off), feathered into the backdrop. No wider than
+     the picture can stay sharp. */
+  .nook-hero { @apply mx-auto w-full; max-width: 94rem; aspect-ratio: 7 / 4; }
+  .nook-hero img {
+    @apply h-full w-full object-cover;
+    -webkit-mask-image: linear-gradient(to bottom, #000 89%, transparent);
+    mask-image: linear-gradient(to bottom, #000 89%, transparent);
+  }
+  @media (min-width: 94rem) {
+    .nook-hero img {
+      -webkit-mask-image: linear-gradient(to bottom, #000 89%, transparent), linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, #000 89%, transparent), linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+      mask-composite: intersect;
+    }
+  }
+  .wish-sign {
+    @apply relative mx-auto -mt-2 w-fit max-w-[92%] break-words rounded-lg bg-surface px-7 py-3 text-center font-display text-3xl font-semibold text-ink sm:-mt-14 sm:text-4xl;
+    border: 3px solid #2A1A24; box-shadow: 5px 6px 0 rgb(42 26 36 / 0.35); transform: rotate(-1.2deg);
+  }
+  .wish-tag { @apply mx-auto w-fit max-w-[92%] rounded-full px-4 py-1 text-center text-ink; background: color-mix(in srgb, var(--surface) 85%, transparent); }
+  /* A wooden bookcase. Planks run its full width however few books a row holds. */
+  .wish-case {
+    @apply mx-3 mt-8 grid justify-center overflow-hidden rounded-lg pb-8 pt-8 text-center shadow-lift sm:mx-auto sm:max-w-5xl;
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); row-gap: 2rem;
+    background: repeating-linear-gradient(90deg, transparent 0 7rem, rgb(0 0 0 / 0.18) 7rem calc(7rem + 3px)),
+      linear-gradient(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.12)), var(--wood-edge);
+    border: 6px solid var(--wood); outline: 3px solid #2A1A24;
+  }
+  /* One to three books stand in the middle of the case, not off to its left. */
+  .wish-case:has(> li:nth-child(-n + 3):last-child) { grid-template-columns: repeat(auto-fit, minmax(9.5rem, 12rem)); }
+  .wish-cover {
+    @apply relative mx-auto block w-3/4 max-w-[150px] overflow-hidden bg-primary-container transition;
+    aspect-ratio: 2 / 3; border: 3px solid #2A1A24; border-radius: 4px 10px 8px 4px; box-shadow: 6px 0 0 -1px rgb(0 0 0 / 0.35);
+  }
+  .wish-cover img { @apply absolute inset-0 h-full w-full object-cover; }
+  .wish-drawn { @apply flex h-full items-center justify-center break-words p-3 font-display text-lg leading-tight text-on-primary-container; }
+  li:hover > .wish-cover { transform: translateY(-6px) rotate(-2deg); }
+  .wish-plank { @apply block h-5; margin-inline: -100vw; background: var(--wood); border-block: 3px solid #2A1A24; box-shadow: 0 8px 0 rgb(0 0 0 / 0.22); }
+  .wish-label { @apply mx-2 mt-4 block rounded-sm bg-surface px-2 py-2 shadow-soft; }
+  body:has(.nook-backdrop) footer { @apply mx-3 mb-6 mt-10 rounded-lg py-5 text-ink sm:mx-auto sm:max-w-3xl; background: color-mix(in srgb, var(--surface) 88%, transparent); }
+}
+
+/* ---- Motion: slow and small, and none at all under reduced motion -------- */
+@media (prefers-reduced-motion: no-preference) {
+  .anim-firefly { animation: firefly 6s ease-in-out infinite; }
+}
+
+@keyframes firefly { 0%, 100% { opacity: 0.2; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(6px, -8px); } }
