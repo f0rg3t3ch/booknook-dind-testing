@@ -1,3 +1,3 @@
 <template>
-  <div class="bg-background" />
+  <NuxtPage />
 </template>
