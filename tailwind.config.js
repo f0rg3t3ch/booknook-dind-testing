@@ -3,7 +3,7 @@
 // so one class (`bg-surface`) is right in all ten looks.
 const v = (name) => `var(--${name})`
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: ['./src/**/*.{html,ts}'],
   theme: {
     extend: {
       colors: {
