@@ -1,7 +1,8 @@
 /**
- * URLs for files in public/. `base` is './' (see scripts/fix-base.mjs), so every
- * path is document-relative, and pages below the root need '../' in front.
- * Pass the page's depth; never write a root-relative '/screens/…'.
+ * URLs for files in public/. scripts/fix-base.mjs sets each page's <base href> to
+ * the site root, so paths resolve from the root on every page, including
+ * /privacy/ and /wishlist/. depth therefore stays 0; no page needs '../' in front.
+ * Never write a root-relative '/screens/…' path.
  */
 export const prefix = (depth: number = 0): string => (depth === 0 ? './' : '../'.repeat(depth))
 export const asset = (path: string, depth: number = 0): string => `${prefix(depth)}${path}`
