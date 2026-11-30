@@ -6,7 +6,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
+    "build": "ng build && node scripts/fix-base.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:booknook": "node dist/booknook/server/server.mjs"
