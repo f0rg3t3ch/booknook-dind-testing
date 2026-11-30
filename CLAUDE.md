@@ -28,21 +28,21 @@ FAQ-style padding to the landing page. The screenshots and the theme picker do t
 source ~/.nvm/nvm.sh        # node 24; /usr/bin/node is an old 18
 npm install
 npm start                   # ng serve, dev server with live reload
-npm run build               # ng build + scripts/fix-base.mjs -> dist/booknook/browser/ (all five pages prerendered)
-npm run serve:ssr:booknook  # serves the SSR build from dist/booknook/server/
+npm run build               # ng build + scripts/fix-base.mjs -> dist/booknook/browser/ (all five pages prerendered, static only)
+npx serve -l 4317 dist/booknook/browser   # preview the build on :4317 (scripts/og.py expects it there)
 ```
 
-The gate is the parity suite, which runs after a build, exactly as CI does:
+The gate is the parity suite, `npm test` (`node --test tests/`). It runs against the built output, so build first, exactly as CI does:
 
 ```bash
-npm run build && node --test tests/
-node --test --test-name-pattern='/privacy/' tests/   # one page
+npm run build && npm test
+npm run build && node --test --test-name-pattern='/privacy/' tests/   # one page
 ```
 
 `tests/parity.test.mjs` compares each built page with `tests/fixtures/pages.json`, a snapshot of the site before
 the Angular port, taken by `scripts/snapshot.mjs`. Never regenerate the fixtures to make a test pass. A real
 difference is a bug, or a deliberate content change to make in the fixtures with a note saying why.
-`npm test` runs `ng test`, not the gate.
+`npm test` is the gate (`node --test tests/`) and needs a build first. There is no other test suite.
 
 The helpers in `scripts/` are run by hand, and their output is committed:
 
@@ -65,7 +65,7 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
   Five routes are prerendered (`src/app/app.routes.server.ts`): `''`, `privacy`, `terms`, `delete-account`,
   `wishlist`. Everything else is client-rendered.
 - **Tailwind 3.4**, configured in `tailwind.config.js`. There is no PostCSS config. Global styles are in `src/styles.css`.
-- No React and no Vite. Routes are in `src/app/app.routes.ts`; a new page needs an entry there, and a prerender entry
+- No React. Routes are in `src/app/app.routes.ts`; a new page needs an entry there, and a prerender entry
   in `app.routes.server.ts`.
 - Links between pages are plain `<a>` with relative hrefs.
 - No analytics or cookies. `localStorage` holds only the visitor's chosen theme. The one server call is the
