@@ -31,6 +31,9 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Parity with the React site
+        run: node --test tests/
+
       - uses: actions/configure-pages@v6.0.0
         with:
           # Turns Pages on if it is not enabled yet, instead of failing the run
@@ -38,7 +41,7 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v5.0.0
         with:
-          path: dist
+          path: dist/booknook/browser
 
   deploy:
     needs: build
