@@ -61,7 +61,7 @@ A first visit saves nothing: only a pick in the picker is stored (`booknook.them
 
 ## Stack
 
-- **Angular 20.3** with standalone components and signals, rendered by **@angular/ssr** with `outputMode: "static"`.
+- **Angular 22.3** with standalone components and signals, rendered by **@angular/ssr** with `outputMode: "static"`.
   Five routes are prerendered (`src/app/app.routes.server.ts`): `''`, `privacy`, `terms`, `delete-account`,
   `wishlist`. Everything else is client-rendered.
 - **Tailwind 3.4**, configured in `tailwind.config.js`. There is no PostCSS config. Global styles are in `src/styles.css`.
