@@ -36,6 +36,8 @@
 }
 
 @layer base {
+  /* Shared easing: things arriving on screen decelerate. Read by `ease-arrive` and the reveal motion. */
+  :root { --ease-arrive: cubic-bezier(0.2, 0.7, 0.2, 1); }
   html { -webkit-text-size-adjust: 100%; }
   body {
     @apply bg-background font-sans text-ink antialiased;
@@ -100,6 +102,49 @@
   .prose-card ol { @apply list-decimal pl-5; }
 }
 
+/* ---- App-like surfaces, layout and carousels (no motion here) ----------- */
+@layer components {
+  /* Frosted glass: the mood's surface at 80%, blurring what is behind it. The hairline is the mood's
+     outline at 45%. Ink (`text-ink`) stays at or above 4.5:1 on it in all ten looks, even over pure
+     black or white. `text-ink-soft` does not always: keep it for large text or on opaque surfaces. */
+  .glass {
+    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.15);
+    backdrop-filter: blur(16px) saturate(1.15);
+    border: 1px solid var(--outline);
+    border-color: color-mix(in srgb, var(--outline) 45%, transparent);
+  }
+  /* No backdrop blur (older browsers): the glass becomes solid, so ink never sits on a busy painting. */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass { background: var(--surface); }
+  }
+  /* No colour-mix(): the solid surface and outline set above stand in. */
+  @supports not (background: color-mix(in srgb, red, blue)) {
+    .glass { background: var(--surface); border-color: var(--outline); }
+  }
+
+}
+
+/* Horizontal scroll-snap row. Swipe or scroll on touch; the scrollbar is hidden, and the row is
+   keyboard-scrollable when it has tabindex="0" (focus shows the global :focus-visible ring).
+   Children set their own width (e.g. w-[62vw]) and snap to the start. Plain CSS, outside the layers,
+   so the build always emits it. */
+.carousel {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0 1rem 1.5rem;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+@media (min-width: 640px) { .carousel { padding-inline: 1.5rem; scroll-padding-inline: 1.5rem; } }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > * { flex: 0 0 auto; scroll-snap-align: start; }
+
 /* ---- The shared wishlist: the painting runs into the page --------------- */
 @layer components {
   /* The same painting, blurred and tinted, behind everything. */
@@ -153,8 +198,28 @@
 }
 
 /* ---- Motion: slow and small, and none at all under reduced motion -------- */
+/* Everything that moves lives in this block. Without motion, and without JS, every element sits in its
+   final place and is fully visible: the animations only ever start from a state that is already the default. */
 @media (prefers-reduced-motion: no-preference) {
   .anim-firefly { animation: firefly 6s ease-in-out infinite; }
+
+  /* Fade and rise into place once, on load. Stagger with reveal-2 / reveal-3. */
+  .reveal { animation: reveal 0.9s var(--ease-arrive) both; }
+  .reveal-2 { animation-delay: 120ms; }
+  .reveal-3 { animation-delay: 240ms; }
+  /* Tied to scrolling where the browser supports scroll-driven animations; otherwise the load reveal applies. */
+  @supports (animation-timeline: view()) {
+    .reveal-view { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  }
+
+  /* A very slow push-in and drift for the hero painting. Put it on the <img> inside .window (which clips). */
+  .ken-burns {
+    animation: ken-burns 28s var(--ease-arrive) infinite alternate;
+    transform-origin: 40% 45%;
+    will-change: transform;
+  }
 }
 
 @keyframes firefly { 0%, 100% { opacity: 0.2; transform: translate(0, 0); } 50% { opacity: 1; transform: translate(6px, -8px); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ken-burns { from { transform: scale(1.02); } to { transform: scale(1.1) translate3d(-1.5%, -1%, 0); } }
